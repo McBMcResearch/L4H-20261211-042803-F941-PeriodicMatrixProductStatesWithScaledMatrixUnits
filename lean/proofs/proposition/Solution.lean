@@ -377,7 +377,7 @@ lemma gap_char (n : ℕ) (hn : 0 < n) (b : Fin 2) (w : Fin n → Fin 2)
       -- Since no wrap happens unless i + p + 1 ≥ n, the next b is the first b, position 0,
       -- and everything after i is not b, and everything before the wrapped position isn't... 
       -- The wrapped position is ≤ p, and positions 0..wrapped-1? Let's show wrapped = 0.
-      -- positions strictly between i and end: t = i+1 .. n-1 correspond to steps 1 .. n-1-i ≤ p.
+      -- positions strictly between i and finish: t = i+1 .. n-1 correspond to steps 1 .. n-1-i ≤ p.
       have hafter : ∀ t, i.val < t → ∀ ht : t < n, w ⟨t, ht⟩ ≠ b := by
         intro t h1 h2 hwb
         have htn : t - i.val - 1 < n := by omega
@@ -614,7 +614,7 @@ lemma seg_replicate (n : ℕ) (b : Fin 2) (w : Fin n → Fin 2) (a : Fin 2)
     rw [word_get w (s + 1 + k) hkn]
     exact hother _ (hno (s + 1 + k) (by omega) (by omega) hkn)
 
--- end position of the f941segment of the m-th b
+-- final position of the f941segment of the m-th b
 noncomputable def epos (n : ℕ) (b : Fin 2) (w : Fin n → Fin 2) (m : ℕ) : ℕ :=
   if m + 1 < cnt n b w n then pos n b w (m + 1) else n
 
